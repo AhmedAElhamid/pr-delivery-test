@@ -1,0 +1,22 @@
+name: request-changes
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        description: Pull request number
+        required: true
+      body:
+        description: Requested change
+        required: true
+permissions:
+  pull-requests: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ inputs.number }}
+          BODY: ${{ inputs.body }}
+        run: gh pr review "$NUMBER" --repo "$GITHUB_REPOSITORY" --request-changes --body "$BODY"

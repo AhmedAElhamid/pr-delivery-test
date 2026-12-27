@@ -1,0 +1,7 @@
+{
+  "schema_version": 2,
+  "merge": {"style": "pull_request"},
+  "checks": [
+    {"id": "unit", "name": "Unit tests", "run": ["python3", "-m", "unittest", "discover", "-s", "tests", "-t", "."], "when": {"always": true}}
+  ]
+}
